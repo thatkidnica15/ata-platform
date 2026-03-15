@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-cream text-charcoal font-body antialiased;
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3 {
+    @apply font-display font-semibold;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+}
+
+@layer components {
+  .btn-editorial {
+    @apply px-12 py-4 bg-charcoal text-cream uppercase tracking-[0.15em] text-xs font-medium;
+    @apply transition-all duration-500 hover:bg-charcoal/90;
+  }
+
+  .text-editorial-display {
+    @apply font-display text-7xl font-bold tracking-tight;
+  }
+
+  .text-editorial-subhead {
+    @apply uppercase tracking-[0.2em] text-xs text-warm-grey font-medium;
+  }
+
+  .card-border {
+    @apply border border-black/10 rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply bg-charcoal text-cream font-medium px-6 py-3 rounded-xl
+           hover:bg-charcoal/90 transition-all duration-500;
+  }
+
+  .btn-secondary {
+    @apply border border-charcoal text-charcoal font-medium px-6 py-3 rounded-xl
+           hover:bg-charcoal hover:text-cream transition-all duration-500;
+  }
+
+  .status-confirmed {
+    @apply bg-[#5B7B5E]/10 text-[#5B7B5E] border-[#5B7B5E]/20;
+  }
+
+  .status-pending {
+    @apply bg-[#C4A97D]/10 text-[#C4A97D] border-[#C4A97D]/20;
+  }
+
+  .status-canceled {
+    @apply bg-terracotta/10 text-terracotta border-terracotta/20;
+  }
+
+  /* Ogaki-style animation utilities */
+  .hover-lift {
+    transition: transform 0.5s cubic-bezier(0.13, 0.875, 0.455, 0.97),
+                box-shadow 0.5s cubic-bezier(0.13, 0.875, 0.455, 0.97);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+  }
+
+  .hover-lift-lg:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.08);
+  }
+
+  .underline-hover {
+    position: relative;
+  }
+
+  .underline-hover::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.13, 0.875, 0.455, 0.97);
+  }
+
+  .underline-hover:hover::after {
+    transform: scaleX(1);
+  }
+}
